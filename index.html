@@ -19,6 +19,7 @@
     <button onclick="rockPaperScrissors('Rock');">Rock</button>
     <button onclick="rockPaperScrissors('Paper');">Paper</button>
     <button onclick="rockPaperScrissors('Scissors');">Scissors</button>
+    <button onclick="localStorage.removeItem('scores');">test</button>
   </div>
   <div class="scores">
     <button class="reset-scores-button" onclick="resetScores();">Reset Scores</button>
@@ -34,19 +35,23 @@
       lost: 0,
       tied: 0
     };
+    localStorage.setItem('scores', JSON.stringify(scores));
+    displayScores(); // for initial load
+
     function rockPaperScrissors(userChoice) {
+      let currentScores = JSON.parse(localStorage.getItem('scores'));
       const computerChoice = 'Paper';
       if (userChoice === computerChoice) {
         alert('It\'s a tie!');
-        scores.tied++;
+        currentScores.tied++;
       } else if ((userChoice === 'Rock' && computerChoice === 'Paper') || (userChoice === 'Paper' && computerChoice === 'Scissors') || (userChoice === 'Scissors' && computerChoice === 'Rock')) {
         alert('Oops! You Lose!');
-        scores.lost++;
+        currentScores.lost++;
       } else {
         alert('Yay! You win!');
-        scores.won++;
+        currentScores.won++;
       }
-      localStorage.setItem('scores', JSON.stringify(scores));
+      localStorage.setItem('scores', JSON.stringify(currentScores));
       displayScores();
     }
 
@@ -57,16 +62,16 @@
         tied: 0
       };
       localStorage.setItem('scores', JSON.stringify(resetScores));
-      // alert('Scores have been reset to 0.\n' + localStorage.getItem('scores'));
+      alert('Scores have been reset to 0.\n' + localStorage.getItem('scores'));
       displayScores();
     }
 
     function displayScores() {
-      updatedScores = JSON.parse(localStorage.getItem('scores'));
-      document.getElementById('scoreboard').textContent = 
-      `Won: ${updatedScores.won} | Lost: ${updatedScores.lost} | Tied: ${updatedScores.tied}`;
+      const updatedScores = JSON.parse(localStorage.getItem('scores'));
+      document.getElementById('scoreboard').textContent =
+        `Won: ${updatedScores.won} | Lost: ${updatedScores.lost} | Tied: ${updatedScores.tied}`;
+      console.log(JSON.parse(localStorage.getItem('scores')));
     }
-    displayScores(); // for initial load
   </script>
 </body>
 
