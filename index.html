@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Rock-Paper-Sciccors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/general.css">
+  <link rel="stylesheet" href="styles/body.css">
+</head>
+
+<body>
+  <div>
+    <p>This is a 'rock paper scissors' game!</p>
+  </div>
+  <div class="choices">
+    <button onclick="rockPaperScrissors('Rock');">Rock</button>
+    <button onclick="rockPaperScrissors('Paper');">Paper</button>
+    <button onclick="rockPaperScrissors('Scissors');">Scissors</button>
+  </div>
+  <div class="scores">
+    <button class="reset-scores-button" onclick="resetScores();">Reset Scores</button>
+    <div class="scoreboard" id="scoreboard">
+      Won: 0 | Lost: 0 | Tied: 0
+    </div>
+  </div>
+
+  <script>
+    const scores = JSON.parse(localStorage.getItem('scores'))
+      || {
+      won: 0,
+      lost: 0,
+      tied: 0
+    };
+    function rockPaperScrissors(userChoice) {
+      const computerChoice = 'Paper';
+      if (userChoice === computerChoice) {
+        alert('It\'s a tie!');
+        scores.tied++;
+      } else if ((userChoice === 'Rock' && computerChoice === 'Paper') || (userChoice === 'Paper' && computerChoice === 'Scissors') || (userChoice === 'Scissors' && computerChoice === 'Rock')) {
+        alert('Oops! You Lose!');
+        scores.lost++;
+      } else {
+        alert('Yay! You win!');
+        scores.won++;
+      }
+      localStorage.setItem('scores', JSON.stringify(scores));
+      displayScores();
+    }
+
+    function resetScores() {
+      const resetScores = {
+        won: 0,
+        lost: 0,
+        tied: 0
+      };
+      localStorage.setItem('scores', JSON.stringify(resetScores));
+      // alert('Scores have been reset to 0.\n' + localStorage.getItem('scores'));
+      displayScores();
+    }
+
+    function displayScores() {
+      updatedScores = JSON.parse(localStorage.getItem('scores'));
+      document.getElementById('scoreboard').textContent = 
+      `Won: ${updatedScores.won} | Lost: ${updatedScores.lost} | Tied: ${updatedScores.tied}`;
+    }
+    displayScores(); // for initial load
+  </script>
+</body>
+
+</html>
