@@ -1,37 +1,42 @@
 
-button {
-  font-family: Roboto, Arial;
-  font-weight: 250;
-  box-shadow: 2px 2px 5px rgb(255, 255, 255, 0.3);
-  border: none;
-  border-radius: 3px;
-}
-
-.choices {
+.game-play {
   display: flex;
-  max-width: 300px;
-  gap: 20px;
-  margin: 20px 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.choices {
+  max-width: 600px;
+  display: flex;
 }
 .choices button {
   flex: 1;
+  padding: 10px 12px;
+  margin: 10px 5px 0 5px;
+}
+
+.result {
+  font-size: 12px;
+  text-align: center;
+  margin: 15px 20px 0 20px;
 }
 
 .scores {
+  margin-top: 50px;
   display: flex;
   max-width: 600px;
   gap: 20px;
+  padding: 10px 5px;
 }
 .reset-scores-button {
-  flex: 1;
-  width: 200px;
+  max-width: 100px;
   white-space: nowrap;
-  padding: 5px;
+  padding: 5px 5px;
 }
 .scoreboard {
   flex: 1;
-  border: 1px solid rgb(255, 255, 255, 0.3);
+  border: none;
   border-radius: 3px;
-  padding: 5px;
+  background-color: rgba(255, 255, 255, 0.15);
   text-align: center;
+  padding: 5px 5px;
 }

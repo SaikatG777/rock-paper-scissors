@@ -12,18 +12,20 @@ function rockPaperScrissors(userChoice) {
 
   let currentScores = JSON.parse(localStorage.getItem('scores'));
   const computerChoice = getComputerChoice();
+  let result = '';
 
   if (userChoice === computerChoice) {
-    alert('It\'s a tie!');
+    result = 'It\'s a tie!';
     currentScores.tied++;
   } else if ((userChoice === 'Rock' && computerChoice === 'Paper') || (userChoice === 'Paper' && computerChoice === 'Scissors') || (userChoice === 'Scissors' && computerChoice === 'Rock')) {
-    alert('Oops! You Lose!');
+    result = 'Oops! You Lose!';
     currentScores.lost++;
   } else {
-    alert('Yay! You win!');
+    result = 'Yay! You win!';
     currentScores.won++;
   }
-
+  result += `\nYou chose '${userChoice}' and Computer chose '${computerChoice}'`;
+  showResult(result);
   localStorage.setItem('scores', JSON.stringify(currentScores));
   displayScores();
 }
@@ -35,8 +37,12 @@ function resetScores() {
     tied: 0
   };
   localStorage.setItem('scores', JSON.stringify(resetScores));
-  // alert('Scores have been reset to 0.\n' + localStorage.getItem('scores'));
+  document.querySelector('.result').innerText = 'Scores have been reset to 0';
   displayScores();
+}
+
+function showResult(result) {
+  document.querySelector('.result').innerText = result;
 }
 
 function displayScores() {
